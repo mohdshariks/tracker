@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-gradient"></div>
+    
+    <header class="app-header glass-card">
+        <h1>Expense Tracker</h1>
+        <div class="header-actions">
+            <button id="exportBtn" type="button" class="glass-btn">Download PDF</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Filters Section -->
+        <section class="glass-card filters-section">
+            <div class="filters">
+                <div class="filter-group">
+                    <span class="filter-label">Time Range</span>
+                    <div class="btn-group">
+                        <button type="button" class="range-btn glass-btn" data-range="week">Week</button>
+                        <button type="button" class="range-btn glass-btn" data-range="month">Month</button>
+                        <button type="button" class="range-btn glass-btn active" data-range="all">All</button>
+                    </div>
+                </div>
+                <div class="filter-group">
+                    <label for="categoryFilter">Category</label>
+                    <select id="categoryFilter" class="glass-input">
+                        <option value="all">All Categories</option>
+                        <option value="Fuel">Fuel</option>
+                        <option value="Food">Food</option>
+                        <option value="Travel">Travel</option>
+                        <option value="Shopping">Shopping</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="searchInput">Search</label>
+                    <input id="searchInput" type="text" placeholder="Search notes..." class="glass-input" />
+                </div>
+            </div>
+            <div class="filters-meta">
+                <span id="resultsCount" class="meta-text">0 items</span>
+                <span id="resultsTotal" class="meta-text">Total: 0.00</span>
+                <button id="clearFiltersBtn" type="button" class="link-btn">Clear</button>
+            </div>
+        </section>
+
+        <!-- Add Expense Form -->
+        <section class="glass-card form-section">
+            <h2 id="add-expense-title">Add Expense</h2>
+            <form id="expenseForm" class="expense-form">
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="date">Date</label>
+                        <input id="date" name="date" type="date" required class="glass-input" />
+                    </div>
+                    <div class="field">
+                        <label for="amount">Amount</label>
+                        <input id="amount" name="amount" type="number" step="0.01" min="0" placeholder="0.00" required class="glass-input" />
+                    </div>
+                    <div class="field">
+                        <label for="category">Category</label>
+                        <select id="category" name="category" required class="glass-input">
+                            <option value="Fuel">Fuel</option>
+                            <option value="Food">Food</option>
+                            <option value="Travel">Travel</option>
+                            <option value="Shopping">Shopping</option>
+                        </select>
+                    </div>
+                    <div class="field field-note">
+                        <label for="note">Note</label>
+                        <input id="note" name="note" type="text" placeholder="Optional note" class="glass-input" />
+                    </div>
+                    <div class="form-actions">
+                        <button id="submitBtn" type="submit" class="glass-btn primary">Add Expense</button>
+                        <button id="cancelEditBtn" type="button" class="glass-btn secondary" hidden>Cancel</button>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <!-- Expenses List (Card-based) -->
+        <section class="glass-card expenses-section">
+            <div class="section-header">
+                <h2>Expenses</h2>
+                <div class="sort-controls">
+                    <button class="sort-btn glass-btn" data-sort="date">Sort by Date</button>
+                    <button class="sort-btn glass-btn" data-sort="amount">Sort by Amount</button>
+                </div>
+            </div>
+            <div id="expensesList" class="expenses-list">
+                <!-- Expense cards will be injected here by JS -->
+            </div>
+            <div class="expenses-footer">
+                <div class="totals-info">
+                    <span id="tableCount" class="total-count">0 items</span>
+                    <span id="tableTotal" class="total-amount">0.00</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts Section -->
+        <section class="glass-card charts-section">
+            <h2>Analytics</h2>
+            <div class="charts-grid">
+                <div class="chart-item glass-card-inner">
+                    <h3>This Week</h3>
+                    <canvas id="weekChart" height="200"></canvas>
+                </div>
+                <div class="chart-item glass-card-inner">
+                    <h3>This Month</h3>
+                    <div id="monthChart" class="month-categories"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="app.js"></script>
+    <script>
+        // Set default date to today
+        (function () {
+            var today = new Date();
+            var yyyy = today.getFullYear();
+            var mm = String(today.getMonth() + 1).padStart(2, '0');
+            var dd = String(today.getDate()).padStart(2, '0');
+            var input = document.getElementById('date');
+            if (input) input.value = yyyy + '-' + mm + '-' + dd;
+        })();
+    </script>
+</body>
+</html>
